@@ -1,0 +1,13 @@
+/* Занятие 6 — логическое следование */
+.l6-formula{text-align:center;font:600 1.25rem system-ui,sans-serif;margin:1.1em 0;padding:12px;background:#edf4fa;border-radius:8px;overflow:auto}
+.l6-fraction{display:inline-grid;gap:4px}.l6-fraction span:first-child{border-bottom:1.5px solid currentColor;padding:0 10px 5px}
+.l6-numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}.l6-numbers span{padding:8px;text-align:center;border:1px solid #b7c3cf;border-radius:6px;background:#f5f7fa}
+.l6-numbers .a{background:#dbe8f5}.l6-numbers .b{background:#f5e6d1}.l6-numbers .ab{background:#e4dbef}
+.l6-good{background:#e0eee3!important;color:#24623b}.l6-bad{background:#f5e5e1!important;color:#91463d}
+.l6-diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0}.l6-diagram .l3-card{text-align:center;flex:1 1 100px}.l6-diagram .l3-arrow{flex:0 0 auto}
+.l6-bar{height:20px;background:#648db5;border-radius:4px;margin:5px 0}.l6-bar.cost{background:#cb955b}.l6-bar.base{background:#cbd5df}
+.l6-options{display:grid;gap:8px}.l6-options button{text-align:left;white-space:normal}.l6-options button[aria-pressed=true]{outline:2px solid #4775a1}
+.l6-status{padding:12px;border:1px solid #cbdceb;border-radius:8px;margin:10px 0;background:white}.l6-status:empty{display:none}
+.l6-node{stroke:#8b9dad;stroke-width:1.5;fill:#f4f7fa}.l6-node.on{fill:#dcebdc;stroke:#78976b}.l6-edge{stroke:#a0a9b3;stroke-width:2;fill:none}.l6-edge.on{stroke:#78976b;stroke-width:3}.l6-edge.off{stroke-dasharray:5 4;opacity:.45}
+.l6-review details{padding:10px;background:white;border:1px solid #cbdceb;border-radius:6px;margin:7px 0}.l6-review summary{cursor:pointer;font-weight:600}
+@media(max-width:620px){.l6-numbers span{padding:5px}.l6-formula{font-size:1.05rem}.l6-diagram{gap:6px}}
