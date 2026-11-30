@@ -1,0 +1,19 @@
+/* Занятие 4 — дополнения к общему оформлению курса. */
+.formula{font-size:1.35rem;text-align:center;padding:12px;background:#f4f8fc;border:1px solid #dbe4ed;border-radius:8px}
+.l4-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;overflow-wrap:anywhere}
+.l4-people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
+.l4-person svg{max-height:60px}
+.l3-slot .yes{background:#e0eee3;color:#24623b;border-color:#7ca88b}
+.l3-slot .no{background:#f1f2f4;color:#617080;border-color:#b7c3cf}
+.l4-bar{height:17px;background:#b58b67;border-radius:7px;overflow:hidden;margin:12px 0}
+.l4-bar span{height:100%;display:block;background:#648d70;transition:width .15s}
+.l4-worlds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:9px}
+.l4-worlds span{padding:5px;text-align:center;font-size:12px;border-radius:4px}
+.l3-slot .l3-card+ .l3-card{margin-top:0}
+.l3-card svg{max-height:190px}
+.l3-slot label[hidden]{display:none}
+.l3-slot output{line-height:1.6}
+.l3-slot output hr,.l3-card hr{margin:12px 0}
+.l3-slot output small{font-weight:400}
+.reading blockquote{margin:1.2em 0;border-left:4px solid #5381af;padding:12px 16px;background:#edf4fa}
+@media(max-width:620px){.l4-four{grid-template-columns:repeat(2,minmax(0,1fr))}.l4-people{grid-template-columns:repeat(4,minmax(0,1fr))}.l4-worlds{grid-template-columns:repeat(3,minmax(0,1fr))}}
