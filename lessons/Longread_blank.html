@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Пустой универсальный HTML-шаблон для урока или конспекта главы. Структура, дизайн, пустые текстовые, иллюстративные и интерактивные области.">
+  <title>Шаблон лонгрида · Логика</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17223d;
+      --muted: #53617d;
+      --light: #7884a0;
+      --bg: #f4f7fd;
+      --paper: #fff;
+      --line: #dfe6f3;
+      --violet: #6850d9;
+      --blue: #2670c6;
+      --teal: #0b958d;
+      --gold: #e9a43d;
+      --shadow: 0 13px 34px rgba(22, 38, 80, .07)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16.5px/1.7 system-ui, -apple-system, "Segoe UI", Arial, sans-serif
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.19;
+      letter-spacing: -.025em
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      margin: 16px 0
+    }
+
+    h2 {
+      font-size: clamp(27px, 3.4vw, 39px)
+    }
+
+    h3 {
+      font-size: 21px
+    }
+
+    p {
+      margin: 13px 0
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto
+    }
+
+    .hero {
+      background: linear-gradient(118deg, #121f4e 4%, #303b91 56%, #286caa 100%);
+      color: white;
+      padding: 19px 0 77px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 585px;
+      height: 585px;
+      border: 1px solid #ffffff24;
+      border-radius: 50%;
+      right: -195px;
+      top: -340px;
+      box-shadow: 0 0 0 65px #ffffff08, 0 0 0 125px #ffffff04;
+      pointer-events: none
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: relative
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: .16em;
+      font-weight: 850;
+      color: #d9e8ff
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .topbar .pill {
+      color: #e7ebff;
+      border: 1px solid #ffffff42;
+      background: #ffffff12;
+      font-size: 12px;
+      border-radius: 10px;
+      padding: 7px 11px;
+      text-decoration: none
+    }
+
+    .topbar .pill:hover {
+      background: #ffffff25
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.14fr .86fr;
+      align-items: center;
+      gap: 34px;
+      padding-top: 70px;
+      position: relative
+    }
+
+    .hero-text {
+      min-width: 0
+    }
+
+    .eyebrow {
+      min-width: 255px;
+      min-height: 36px;
+      display: inline-block;
+      border: 1px solid #ffffff36;
+      background: #ffffff15;
+      border-radius: 80px;
+      padding: 6px 13px;
+      line-height: 22px;
+      font-size: 13px
+    }
+
+    .hero-title {
+      font-weight: 850;
+      min-height: 1.25em
+    }
+
+    .hero-lead {
+      font-size: 19px;
+      line-height: 1.57;
+      color: #e4ebff;
+      min-height: 65px;
+      max-width: 600px
+    }
+
+    .hero-subtags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 22px
+    }
+
+    .hero-subtags .edit {
+      min-width: 125px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid #ffffff36;
+      background: #ffffff13;
+      font-size: 13px
+    }
+
+    .hero-media {
+      padding: 14px;
+      background: #ffffff11;
+      border: 1px solid #ffffff35;
+      border-radius: 24px;
+      box-shadow: 0 20px 45px #0a15573d
+    }
+
+    .hero-media .media-blank {
+      height: auto;
+      aspect-ratio: 4/3;
+      min-height: 250px;
+      border-color: #ffffff59;
+      background: #ffffff0b
+    }
+
+    .hero-media .media-blank:empty:before {
+      color: #dce6ff
+    }
+
+    .hero-media .caption-slot {
+      color: #e2e9ff;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 11px
+    }
+
+    .navbox {
+      position: relative;
+      margin-top: -28px;
+      z-index: 2
+    }
+
+    .nav {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 4px;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      padding: 9px
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #4b5873;
+      font-size: 12px;
+      font-weight: 850;
+      padding: 8px 9px;
+      border-radius: 8px
+    }
+
+    .nav a:hover {
+      background: #eeebff;
+      color: #4c39ba
+    }
+
+    main {
+      padding: 45px 0 55px
+    }
+
+    .chapter {
+      margin-bottom: 65px;
+      scroll-margin-top: 24px
+    }
+
+    .overline {
+      color: var(--violet);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 10px
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      min-height: 1.4em
+    }
+
+    .section-intro {
+      min-height: 58px;
+      color: #485671;
+      font-size: 18px;
+      max-width: 900px;
+      margin: 13px 0 26px
+    }
+
+    .text-slot {
+      min-height: 110px
+    }
+
+    .multiline {
+      white-space: pre-wrap
+    }
+
+    .surface {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      padding: 25px
+    }
+
+    .reading {
+      min-height: 142px
+    }
+
+    .columns2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px
+    }
+
+    .columns3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 19px;
+      padding: 24px;
+      min-width: 0
+    }
+
+    .tinted.blue {
+      background: linear-gradient(145deg, #eaf4ff, white)
+    }
+
+    .tinted.mint {
+      background: linear-gradient(145deg, #e7faf6, white)
+    }
+
+    .tinted.amber {
+      background: linear-gradient(145deg, #fff5e0, white)
+    }
+
+    .tinted.lilac {
+      background: linear-gradient(145deg, #f0edff, white)
+    }
+
+    .card-heading {
+      min-height: 38px;
+      font-weight: 780
+    }
+
+    .card .text-slot {
+      min-height: 92px
+    }
+
+    .number-chip {
+      display: grid;
+      place-items: center;
+      background: #e6e1ff;
+      color: #5540c6;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 19px;
+      margin-bottom: 13px
+    }
+
+    .formula-panel {
+      background: #1c2556;
+      color: white;
+      border-radius: 19px;
+      padding: 27px;
+      min-height: 142px;
+      margin: 21px 0
+    }
+
+    .formula-edit {
+      font: italic clamp(27px, 3.6vw, 42px)/1.35 Cambria, Georgia, serif;
+      min-height: 70px
+    }
+
+    .formula-panel .caption-slot {
+      color: #e0e9ff
+    }
+
+    .note {
+      padding: 20px;
+      background: #eaf8fb;
+      border-left: 5px solid #15a1ab;
+      border-radius: 0 14px 14px 0;
+      margin: 20px 0;
+      min-height: 95px
+    }
+
+    .note.amber {
+      background: #fff6e2;
+      border-left-color: #ebac45
+    }
+
+    .note.pale {
+      background: #eff0ff;
+      border-left-color: #6850d9
+    }
+
+    .note .text-slot {
+      min-height: 65px
+    }
+
+    .term .card-heading {
+      color: #523db8
+    }
+
+    .step .text-slot {
+      min-height: 110px
+    }
+
+    .figure {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      padding: 17px;
+      margin: 0;
+      box-shadow: var(--shadow);
+      min-width: 0
+    }
+
+    .media-blank {
+      min-height: 260px;
+      width: 100%;
+      background: linear-gradient(135deg, #f3f6ff, #f8fbff);
+      border: 2px dashed #bdc9e4;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      position: relative
+    }
+
+    .media-blank:empty:before {
+      content: attr(data-placeholder);
+      font-size: 14px;
+      color: #8995af;
+      font-weight: 650;
+      text-align: center;
+      padding: 10px;
+      max-width: 90%;
+      line-height: 1.5
+    }
+
+    .media-blank:not(:empty) {
+      border-style: solid;
+      background: white
+    }
+
+    .figure.wide .media-blank {
+      aspect-ratio: 16/9;
+      min-height: 190px
+    }
+
+    .figure .caption-slot {
+      font-size: 14px;
+      color: #5e6c85;
+      margin-top: 12px;
+      min-height: 27px
+    }
+
+    .figure-panel {
+      display: grid;
+      gap: 20px
+    }
+
+    .slot-label {
+      font-size: 11px;
+      color: #63728e;
+      letter-spacing: .14em;
+      font-weight: 850;
+      margin: 12px 0 8px
+    }
+
+    .lab {
+      border: 1px solid var(--line);
+      background: white;
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 19px
+    }
+
+    .lab-heading {
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(105deg, #e9e6ff, #e5f7ff)
+    }
+
+    .lab-heading h3 {
+      margin: 0;
+      flex: 1;
+      min-width: 250px
+    }
+
+    .lab-number {
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: #5946b6;
+      font-weight: 850
+    }
+
+    .lab-body {
+      padding: 26px
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 23px;
+      margin-top: 17px
+    }
+
+    .lab-column {
+      min-width: 0
+    }
+
+    .lab-body>.text-slot {
+      min-height: 67px
+    }
+
+    .component-blank,
+    .feedback-blank {
+      min-height: 125px;
+      border: 1.5px dashed #bdc9e4;
+      background: #f9fbff;
+      border-radius: 13px;
+      position: relative;
+      display: grid;
+      place-items: center
+    }
+
+    .component-blank:empty:before,
+    .feedback-blank:empty:before {
+      content: attr(data-placeholder);
+      font-size: 13px;
+      color: #909bb1;
+      text-align: center;
+      padding: 15px
+    }
+
+    .feedback-blank {
+      min-height: 70px
+    }
+
+    .graph-slot {
+      min-height: 275px
+    }
+
+    .lab .caption-slot {
+      min-height: 32px;
+      font-size: 14px;
+      color: #64738d;
+      margin-top: 12px
+    }
+
+    .questions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .question {
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 19px;
+      padding: 21px;
+      min-width: 0
+    }
+
+    .qtop {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .qbadge {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #eeeaff;
+      color: #5843c3;
+      font-weight: 900;
+      font-size: 14px;
+      flex: none
+    }
+
+    .question-field {
+      min-height: 54px;
+      flex: 1;
+      font-weight: 750;
+      line-height: 1.45
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px
+    }
+
+    .answer-empty {
+      background: #f9fbff;
+      border: 1px dashed #cbd5e8;
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 47px
+    }
+
+    .answer-empty:before {
+      content: "○";
+      font-size: 20px;
+      color: #a2acc0;
+      line-height: 1
+    }
+
+    .answer-field {
+      min-height: 26px;
+      flex: 1;
+      font-size: 14px
+    }
+
+    .solution {
+      margin-top: 15px;
+      border-top: 1px solid #e5e9f3;
+      padding-top: 12px;
+      color: #5b6780
+    }
+
+    .solution summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 750;
+      color: #5544a6
+    }
+
+    .solution .text-slot {
+      min-height: 80px;
+      margin-top: 10px
+    }
+
+    .activity-footer {
+      border-radius: 13px;
+      padding: 17px 20px;
+      background: #eff3ff;
+      border: 1px solid #dce4f8;
+      margin-top: 20px
+    }
+
+    .activity-footer .text-slot {
+      min-height: 50px
+    }
+
+    .summary {
+      background: linear-gradient(110deg, #202a61, #396cae);
+      border-radius: 23px;
+      color: white;
+      padding: 31px 35px
+    }
+
+    .summary .section-title {
+      color: white
+    }
+
+    .summary .text-slot {
+      min-height: 115px;
+      color: #e9eeff
+    }
+
+    .summary .overline {
+      color: #c3d9ff
+    }
+
+    .summary a {
+      color: #fff
+    }
+
+    .summary .caption-slot {
+      font-size: 14px;
+      color: #d9e4ff
+    }
+
+    .footer {
+      border-top: 1px solid #dbe4f1;
+      padding: 25px 0 40px;
+      color: #7a879e;
+      text-align: center;
+      font-size: 13px
+    }
+
+    /* Поля макета намеренно пусты; подсказки создаются только стилями и не попадают в текст. */
+    .edit {
+      outline: none;
+      border-radius: 7px;
+      overflow-wrap: anywhere;
+      min-width: 0
+    }
+
+    .edit:empty:before {
+      content: attr(data-placeholder);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: normal;
+      color: #94a0b7;
+      opacity: .88;
+      pointer-events: none;
+      display: block
+    }
+
+    .hero .edit:empty:before,
+    .summary .edit:empty:before {
+      color: #d8e1f7;
+      opacity: .78
+    }
+
+    .edit:focus {
+      outline: 2px solid #a797f2;
+      outline-offset: 4px;
+      background: #f2efff15
+    }
+
+    .edit:focus:empty:before {
+      opacity: .45
+    }
+
+    .edit:empty {
+      cursor: text
+    }
+
+    .lab .edit:empty:before {
+      color: #8794b0
+    }
+
+    .card .edit:empty:before {
+      color: #9a9fb7
+    }
+
+    .edit[data-slot="material-type"]:empty:before {
+      color: #d9e5ff
+    }
+
+    @media(max-width:840px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 45px
+      }
+
+      .hero-media {
+        width: min(100%, 500px)
+      }
+
+      .hero-media .media-blank {
+        min-height: 230px
+      }
+
+      .columns3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .nav {
+        justify-content: center
+      }
+
+      .hero {
+        padding-bottom: 62px
+      }
+    }
+
+    @media(max-width:600px) {
+      body {
+        font-size: 16px
+      }
+
+      .wrap {
+        width: min(100% - 24px, 1120px)
+      }
+
+      .hero {
+        padding-bottom: 53px
+      }
+
+      .hero-grid {
+        padding-top: 30px
+      }
+
+      h1 {
+        font-size: 44px
+      }
+
+      .hero-media .media-blank {
+        min-height: 180px
+      }
+
+      .columns2,
+      .columns3,
+      .lab-grid,
+      .questions {
+        grid-template-columns: 1fr
+      }
+
+      .surface,
+      .card {
+        padding: 20px
+      }
+
+      .lab-heading {
+        padding: 20px
+      }
+
+      .lab-body {
+        padding: 19px
+      }
+
+      .lab-heading h3 {
+        min-width: 180px
+      }
+
+      .summary {
+        padding: 24px
+      }
+
+      .figure.wide .media-blank {
+        aspect-ratio: 4/3
+      }
+
+      .topbar .pill {
+        font-size: 11px
+      }
+
+      .nav a {
+        font-size: 11px
+      }
+
+      .hero-subtags .edit {
+        min-width: 88px
+      }
+
+      .component-blank {
+        min-height: 90px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        font-size: 13px
+      }
+
+      .hero {
+        background: #e7ecfa !important;
+        color: #243157 !important;
+        padding: 18px 0
+      }
+
+      .hero-grid {
+        padding-top: 20px;
+        grid-template-columns: 1fr
+      }
+
+      .hero-media,
+      .navbox,
+      .topbar-actions {
+        display: none !important
+      }
+
+      .hero .edit:empty:before {
+        color: #7484a3
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 100%
+      }
+
+      .chapter {
+        margin-bottom: 25px
+      }
+
+      .card,
+      .question,
+      .lab,
+      .figure,
+      .surface {
+        box-shadow: none;
+        break-inside: avoid
+      }
+
+      .summary {
+        background: #edf1fb !important;
+        color: #213358 !important
+      }
+
+      .summary .section-title {
+        color: #213358
+      }
+
+      .summary .text-slot {
+        color: #20345f
+      }
+
+      .summary .edit:empty:before {
+        color: #7d8da6
+      }
+
+      main {
+        padding: 20px 0
+      }
+
+      .lab-grid,
+      .columns2,
+      .questions {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">КОНСПЕКТ / РЕФЕРАТ</div>
+        <div class="topbar-actions"><span class="pill">.....</span></div>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="edit eyebrow" data-slot="material-type" data-placeholder="Урок № / Конспект главы" contenteditable="true" role="textbox" aria-label="Урок № / Конспект главы"></div>
+          <h1 class="edit hero-title" data-slot="main-title" data-placeholder="Название материала" contenteditable="true" role="textbox" aria-label="Название материала"></h1>
+          <div class="edit hero-lead multiline" data-slot="main-lead" data-placeholder="Краткая вводная аннотация" contenteditable="true" role="textbox" aria-label="Краткая вводная аннотация"></div>
+          <div class="hero-subtags">
+            <div class="edit " data-slot="topic-tag-1" data-placeholder="Тема" contenteditable="true" role="textbox" aria-label="Тема"></div>
+            <div class="edit " data-slot="topic-tag-2" data-placeholder="Подтема" contenteditable="true" role="textbox" aria-label="Подтема"></div>
+            <div class="edit " data-slot="topic-tag-3" data-placeholder="Навык" contenteditable="true" role="textbox" aria-label="Навык"></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="media-blank" data-media-slot="cover" data-placeholder="Пустая область обложки · без изображения" role="img" aria-label="Область обложки без изображения"></div>
+          <div class="edit caption-slot" data-slot="hero-caption" data-placeholder="Подпись к обложке" contenteditable="true" role="textbox" aria-label="Подпись к обложке"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="wrap navbox">
+    <nav class="nav" aria-label="Навигация по макету"><a href="#intro">01</a><a href="#theory">02</a><a href="#definitions">03<a href="#examples">04</a><a href="#visuals">05</a></nav>
+  </div>
+  <main class="wrap">
+    <section class="chapter" id="intro"><span class="overline">01 / </span>
+      <h2 class="edit section-title" data-slot="intro-heading" data-placeholder="Заголовок вводного раздела" contenteditable="true" role="textbox" aria-label="Заголовок вводного раздела"></h2>
+      <div class="edit section-intro multiline" data-slot="intro-lead" data-placeholder="Вводный абзац" contenteditable="true" role="textbox" aria-label="Вводный абзац"></div>
+      <div class="surface">
+        <div class="edit text-slot reading multiline" data-slot="intro-body" data-placeholder="Основной вводный текст" contenteditable="true" role="textbox" aria-label="Основной вводный текст"></div>
+      </div>
+      <div class="note">
+        <div class="edit text-slot multiline" data-slot="intro-note" data-placeholder="Место для важного замечания" contenteditable="true" role="textbox" aria-label="Место для важного замечания"></div>
+      </div>
+    </section>
+    <section class="chapter" id="theory"><span class="overline">02 / </span>
+      <h2 class="edit section-title" data-slot="theory-heading" data-placeholder="Заголовок теоретического раздела" contenteditable="true" role="textbox" aria-label="Заголовок теоретического раздела"></h2>
+      <div class="edit section-intro multiline" data-slot="theory-lead" data-placeholder="Вводный текст к объяснению" contenteditable="true" role="textbox" aria-label="Вводный текст к объяснению"></div>
+      <div class="surface">
+        <div class="edit text-slot reading multiline" data-slot="theory-body" data-placeholder="Основное объяснение" contenteditable="true" role="textbox" aria-label="Основное объяснение"></div>
+      </div>
+      <div class="note">
+        <div class="edit text-slot multiline" data-slot="intro-note" data-placeholder="Место для важного замечания" contenteditable="true" role="textbox" aria-label="Место для важного замечания"></div>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="footer wrap">Конспект / реферат</footer>
+</body>
+
+</html>
