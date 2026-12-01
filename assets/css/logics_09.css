@@ -1,0 +1,12 @@
+/* Lesson 9: local additions to shared lesson styles */
+.l9-slot{margin:1.5rem 0;padding:clamp(12px,3vw,24px);border:1px solid #cdd8e8;border-radius:14px;background:#f8fbff;color:#24364b}
+.l9-slot h4{margin:.5rem 0}.l9-slot p{margin:.65rem 0}.l9-slot small,.l9-slot figcaption{display:block;color:#526579;font-size:.9rem;line-height:1.5;margin-top:.7rem}
+.l9-slot button{cursor:pointer;border:1px solid #7895b4;border-radius:8px;padding:.55rem .9rem;background:#eaf2fc;color:#163b62;font:inherit;margin:.25rem .3rem .25rem 0}
+.l9-slot button:hover{background:#d8e8fa}.l9-slot button:disabled{opacity:.5;cursor:default}
+.l9-slot label{display:block;margin:.5rem 0}.l9-slot input[type=range]{width:100%;accent-color:#527da7}
+.l9-slot input[type=radio],.l9-slot input[type=checkbox]{accent-color:#527da7;margin-right:.5rem}.l9-slot textarea{display:block;width:100%;box-sizing:border-box;min-height:5rem;padding:.65rem;border:1px solid #b3c5d7;border-radius:6px;font:inherit;background:white;color:#24364b}
+.l9-slot .l9-panel,.l9-slot details{border:1px solid #ccd8e5;padding:.9rem;border-radius:9px;background:white;margin:.7rem 0}
+.l9-slot details summary{cursor:pointer;font-weight:600}.l9-slot .l9-arrow{text-align:center;font-size:1.5rem;color:#658aa6;line-height:1}
+.l9-slot .l9-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}.l9-slot .l9-bar{height:12px;background:#dce6ef;border-radius:6px;overflow:hidden;margin-bottom:12px}.l9-slot .l9-bar span{display:block;height:100%;border-radius:6px}
+.l9-slot .l9-good{color:#246b44;font-weight:600}.l9-slot .l9-bad{color:#a24532;font-weight:600}.l9-slot .l9-muted{opacity:.55;text-decoration:line-through}.l9-slot svg{width:100%;height:auto;display:block;max-width:640px;margin:auto}.l9-slot .l9-score{font-weight:600}.l9-slot .l9-formula{text-align:center;font-size:1.2rem;line-height:1.8}.l9-slot table{width:100%;font-size:.9rem}.l9-slot .l9-options label{font-weight:normal}.l9-slot .l9-figure{text-align:center}
+@media(max-width:600px){.l9-slot{padding:12px}.l9-slot table{font-size:.8rem}}
