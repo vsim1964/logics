@@ -1,0 +1,11 @@
+/* Lesson 11: additions to the shared course styles */
+.l9-slot .l11-number{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;font-variant-numeric:tabular-nums;margin:.4rem 0}
+.l9-slot fieldset{border:1px solid #ccd8e5;border-radius:9px;min-width:0;padding:.8rem;margin:.8rem 0}
+.l9-slot legend{font-weight:600;padding:0 .4rem}.l9-slot fieldset label{cursor:pointer;font-weight:normal}
+.l9-slot select{font:inherit;color:#24364b;background:white;border:1px solid #b3c5d7;border-radius:6px;padding:.5rem;max-width:100%;display:block;margin-top:.4rem}
+.l9-slot .l11-dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin:0 .25rem 0 .5rem}
+.l9-slot .l11-legend{font-size:.85rem;line-height:1.6}
+.l9-slot :focus-visible{outline:2px solid #527da7;outline-offset:3px}
+.l9-slot .l9-panel small:first-child{margin-top:0}
+.l9-slot .l9-formula{overflow-wrap:anywhere;font-family:Georgia,"Times New Roman",serif}
+.l9-slot output{font-weight:600}
