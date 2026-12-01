@@ -1,0 +1,44 @@
+/* Lesson 12: causal thinking, extensions to the shared lesson design */
+.l12-chain,.l12-branch,.l12-steps{display:flex;flex-direction:column;align-items:stretch;gap:.45rem}
+.l12-node{border:1px solid #9cb3c8;background:#e6eef8;color:#24364b;border-radius:8px;padding:.75rem;text-align:center;font-weight:600;line-height:1.4}
+.l12-chain .l12-node:last-child,.l12-branch>.l12-node:last-child{background:#e6efdf;border-color:#81996f}
+.l12-arrow{text-align:center;color:#658aa6;font-size:1.5rem;line-height:1.1;font-weight:600;display:block}
+.l12-branches{display:flex;gap:.7rem;align-items:stretch}
+.l12-branchitem{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:.35rem}
+.l12-branchitem .l12-node{flex:1}
+.l12-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.l12-grid>.lab{margin:0;padding:.6rem}
+.l12-grid>svg{min-width:0;width:100%;height:auto}
+.l12-caption,.l12-legend{font-size:.86rem;color:#52677b;text-align:center}
+.l12-legend span{display:inline-block;margin:.3rem .5rem}
+.l12-interactive fieldset{border:1px solid #ccd8e5;border-radius:8px;padding:.8rem;min-width:0;margin:.6rem 0}
+.l12-interactive legend{font-weight:600;padding:0 .35rem}
+.l12-interactive label{display:block;cursor:pointer;margin:.45rem 0;font-weight:normal}
+.l12-interactive input[type=range]{display:block;width:100%;accent-color:#527da7;margin:.4rem 0 1rem}
+.l12-interactive input[type=checkbox],.l12-interactive input[type=radio]{accent-color:#527da7;margin-right:.45rem}
+.l12-interactive input[type=text],.l12-interactive textarea,.l12-interactive select{font:inherit;box-sizing:border-box;width:100%;border:1px solid #aebfd0;border-radius:6px;padding:.6rem;background:white;color:#24364b}
+.l12-interactive textarea{min-height:9rem;resize:vertical}
+.l12-interactive button{font:inherit;background:#315c85;color:white;border:1px solid #315c85;border-radius:7px;padding:.5rem .9rem;cursor:pointer;margin:.25rem .25rem .25rem 0;line-height:1.4}
+.l12-interactive button.secondary{background:white;color:#315c85}
+.l12-interactive button:disabled{opacity:.45;cursor:not-allowed}
+.l12-interactive :focus-visible,.l12-qa summary:focus-visible{outline:2px solid #527da7;outline-offset:3px}
+.l12-output{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:#24364b;font-variant-numeric:tabular-nums}
+.l12-meter{height:14px;border-radius:5px;background:#dce4ed;overflow:hidden;margin:.35rem 0 1rem}
+.l12-meter>span{display:block;height:100%;background:#658aa6;border-radius:5px;transition:width .12s ease}
+.l12-feedback{padding:.7rem;border-left:3px solid #658aa6;background:#eef4fa;color:#24364b;border-radius:3px;margin:.6rem 0}
+.l12-feedback.good{border-left-color:#81996f;background:#eaf1e4}
+.l12-feedback.bad{border-left-color:#b46b56;background:#f7ebe6}
+.l12-qa{padding:.65rem .9rem;margin:.55rem 0;border:1px solid #ccd8e5;border-radius:8px}
+.l12-qa summary{cursor:pointer;font-weight:600;color:inherit}
+.l12-qa p{margin:.7rem 0 .2rem}
+.l12-score{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:#52677b}
+.l12-evidence{padding:.8rem;border:1px solid #ccd8e5;border-radius:8px;background:#eef4fa;margin:.6rem 0}
+.l12-bipolar{height:12px;position:relative;border-radius:4px;background:#dce4ed;margin:.3rem 0 .8rem;overflow:hidden}
+.l12-bipolar:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#52677b}
+.l12-bipolar span{position:absolute;height:100%;background:#81996f}
+.l12-bipolar span.negative{background:#b46b56}
+.l12-groupbar{display:flex;height:13px;border-radius:4px;overflow:hidden;margin:.3rem 0 .8rem;background:#b8a384}
+.l12-groupbar span{background:#658aa6}
+.l12-interactive svg{max-width:100%;height:auto}
+@media(max-width:600px){.l12-grid{grid-template-columns:1fr}.l12-branches{flex-wrap:wrap}.l12-branchitem{min-width:110px}.l12-node{padding:.5rem;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.l12-meter>span{transition:none}}
