@@ -1,0 +1,19 @@
+.lesson24 section { scroll-margin-top: 20px; }
+.lesson24 section:first-of-type h2, .lesson24 .lab h2 { margin-top: 0; }
+.lesson24 .diagram { margin: 1.25rem 0; padding: .75rem; background: #f4f8fc; border-radius: 12px; }
+.lesson24 .diagram svg { display: block; width: 100%; height: auto; }
+.lesson24 figcaption { color: #425d76; font-size: .9em; }
+.lesson24 fieldset { min-width: 0; margin: 0 0 1rem; padding: .7rem 1rem; border: 1px solid #cbdceb; border-radius: 8px; }
+.lesson24 legend { font-weight: 650; color: #244d75; }
+.lesson24 fieldset label { display: flex; align-items: baseline; gap: .5rem; cursor: pointer; margin-bottom: .3rem; }
+.lesson24 input[type="radio"] { flex: none; accent-color: #315981; }
+.lesson24 input[type="range"] { display: block; width: min(100%, 28rem); accent-color: #315981; }
+.lesson24 .feedback { margin-top: .7rem; padding: .5rem .75rem; background: #edf4fa; border-left: 4px solid #5381af; }
+.lesson24 .feedback[data-correct="false"] { border-left-color: #a25a24; }
+.lesson24 summary { cursor: pointer; color: #244d75; font-weight: 650; }
+.lesson24 dd { margin: 0 0 .75rem; }
+.lesson24 :focus-visible, .toc a:focus-visible { outline: 2px solid #315981; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .lesson24 .lab { padding: 12px; }
+  .lesson24 th, .lesson24 td { padding: 5px; overflow-wrap: anywhere; }
+}
