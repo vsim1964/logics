@@ -5,7 +5,7 @@ const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[ch]);
 const slider = (name, label, min, max, step, value, unit = '') =>
-  `<label class="decision-control">${label}<span><output data-value="${name}"></output>${unit}</span><input name="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+  `<label class="decision-control">${label}<span><span data-value="${name}"></span>${unit}</span><input name="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
 const table = (head, rows) =>
   `<div class="table-scroll"><table><thead><tr>${head.map(cell => `<th scope="col">${cell}</th>`).join('')}</tr></thead><tbody>${
     rows.map(([first, ...cells]) => `<tr><th scope="row">${first}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')
@@ -33,7 +33,7 @@ function setup(number, controls, render, buttons = restore) {
   function update() {
     const values = new FormData(form);
     for (const output of form.querySelectorAll('[data-value]')) {
-      output.value = fmt(form.elements[output.dataset.value].value);
+      output.textContent = fmt(form.elements[output.dataset.value].value);
     }
     const view = render(name => Number(values.get(name)), name => values.get(name), form);
     if (typeof view === 'string') result.innerHTML = view;
