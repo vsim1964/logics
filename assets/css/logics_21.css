@@ -1,0 +1,72 @@
+.lesson21 .lesson-card {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid #cbdceb;
+  border-radius: 12px;
+  background: #f4f8fc;
+}
+
+.lesson21 .lab .lesson-card {
+  padding: 0;
+  border: 0;
+}
+
+.lesson21 h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); }
+.lesson21 .lab h2 { margin-top: 0; }
+.lesson21 .table-scroll { margin-block: 1rem; }
+.lesson21 table { min-width: 24rem; }
+.lesson21 math[display="block"] { margin: 1rem 0; }
+.lesson21 div > math:only-child { display: block; margin: 1rem auto; }
+.lesson21 .lesson-caption { display: block; color: #475e75; font-size: .92em; }
+.lesson21 .lesson-card p { margin: .45rem 0; }
+.lesson21 .lesson-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; }
+.lesson21 .lesson-row > :is(output, [data-value], [data-progress]) { margin-left: auto; }
+.lesson21 output { margin: .15rem 0; }
+.lesson21 progress { width: 100%; accent-color: #5381af; }
+.lesson21 hr { margin: 1rem 0; }
+.lesson21 .lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: .5rem;
+  margin-block: .65rem;
+}
+
+.lesson21 :is(.lesson-grid-item, .diagram-step) {
+  padding: .6rem;
+  border: 1px solid #cbdceb;
+  border-radius: 8px;
+  background: white;
+}
+
+.lesson21 svg[role="img"] { display: block; width: 100%; height: auto; max-width: 620px; margin: .8rem auto; }
+.lesson21 svg[aria-hidden="true"] { vertical-align: middle; }
+.lesson21 .flow { text-align: center; }
+.lesson21 .coin-sequence {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: .2rem;
+  margin: .5rem 0;
+  text-align: center;
+}
+
+.lesson21 .coin-sequence .lesson-grid-item { padding: .1rem 0; }
+.lesson21 .city-bar { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 3rem; align-items: center; }
+.lesson21 meter { width: 100%; }
+.lesson21 input[type="range"] { display: block; width: 100%; accent-color: #315981; margin: .2rem 0 1rem; }
+.lesson21 button { margin: .2rem 0; }
+.lesson21 button:disabled { opacity: .6; cursor: default; }
+.lesson21 label { cursor: pointer; }
+.lesson21 fieldset label { display: block; }
+.lesson21 textarea {
+  display: block;
+  width: 100%;
+  padding: .5rem;
+  margin: .25rem 0 .9rem;
+  border: 1px solid #9cb7d1;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+
+.lesson21 :is(button,input,textarea,summary):focus-visible { outline: 2px solid #285e92; outline-offset: 2px; }
+.lesson21 [data-feedback] { background: white; padding: .35rem .6rem; border-radius: 6px; }
