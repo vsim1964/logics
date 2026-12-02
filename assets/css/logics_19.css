@@ -1,0 +1,137 @@
+.lesson19 svg {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  margin: 1rem auto;
+}
+
+.lesson19 .l19-figure {
+  background: #f4f8fc;
+  border: 1px solid #cbdceb;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-block: 1.25rem;
+}
+
+.lesson19 .l19-equation,
+.lesson19 .l19-table,
+.lesson19 .l19-status {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.lesson19 .l19-equation {
+  margin-block: 1rem;
+}
+
+.lesson19 .l19-caption {
+  color: #475e75;
+  font-size: .92em;
+}
+
+.lesson19 .l19-arrow {
+  display: block;
+  color: #5381af;
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.lesson19 .l19-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: .7rem;
+}
+
+.lesson19 .l19-widget button {
+  background: #fff;
+  border: 1px solid #9cb7d1;
+  border-radius: 6px;
+  color: #24476b;
+  cursor: pointer;
+  font: inherit;
+  padding: .4rem .65rem;
+}
+
+.lesson19 .l19-widget button[aria-pressed="true"] {
+  background: #d9e8f5;
+}
+
+.lesson19 .l19-widget button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.lesson19 .l19-widget label {
+  display: block;
+}
+
+.lesson19 .l19-widget fieldset {
+  border: 0;
+  padding: .4rem 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.lesson19 legend {
+  font-weight: 600;
+}
+
+.lesson19 .l19-widget input[type="range"],
+.lesson19 .l19-widget input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin: .45rem 0;
+}
+
+.lesson19 .l19-widget input[type="text"] {
+  padding: .35rem;
+  font: inherit;
+}
+
+.lesson19 .l19-widget output {
+  font-weight: 700;
+}
+
+.lesson19 .l19-growth {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .2rem .65rem;
+  margin: .65rem 0;
+}
+
+.lesson19 .l19-growth > div {
+  grid-column: 1 / -1;
+  height: .55rem;
+  background: #e1ebf4;
+  border-radius: 1rem;
+}
+
+.lesson19 .l19-growth > div > span {
+  display: block;
+  height: 100%;
+  background: #5381af;
+  border-radius: inherit;
+}
+
+.lesson19 .l19-key {
+  display: inline-block;
+  margin: .2rem;
+  padding: .2rem .4rem;
+  border-radius: .3rem;
+  background: #d7e5f2;
+}
+
+.lesson19 .l19-key:nth-child(2) {
+  background: #f9d9a6;
+}
+
+.lesson19 .l19-key:nth-child(3) {
+  background: #b9dfc5;
+}
+
+.lesson19 :is(button, input):focus-visible {
+  outline: 2px solid #285e92;
+  outline-offset: 2px;
+}
