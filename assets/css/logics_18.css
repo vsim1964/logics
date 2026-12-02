@@ -1,0 +1,59 @@
+.lesson18 svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.lesson18 svg text {
+  font-family: system-ui, sans-serif;
+}
+.lesson18 .l18-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.lesson18 .l18-box {
+  margin-block: .5rem;
+  min-width: 0;
+}
+.lesson18 .l18-label {
+  font-weight: 600;
+}
+.lesson18 .l18-table,
+.lesson18 .l18-equation {
+  overflow-x: auto;
+}
+.lesson18 .l18-equation {
+  text-align: center;
+  margin-block: 1rem;
+}
+.lesson18 .l18-options label {
+  display: block;
+  cursor: pointer;
+}
+.lesson18 [data-lab] {
+  min-width: 0;
+}
+.lesson18 [data-lab] > button {
+  display: block;
+  width: 100%;
+  margin: .35rem 0;
+  padding: .65rem .8rem;
+  text-align: left;
+  border: 1px solid #cbdceb;
+  border-radius: 8px;
+  background: #f4f8fc;
+  color: #24476b;
+  font: inherit;
+  cursor: pointer;
+}
+.lesson18 button:disabled {
+  opacity: .6;
+  cursor: default;
+}
+.lesson18 button:focus-visible,
+.lesson18 input:focus-visible {
+  outline: 2px solid #5381af;
+  outline-offset: 2px;
+}
