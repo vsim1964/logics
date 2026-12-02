@@ -75,7 +75,7 @@ function l19Setup(widget) {
       const [a, b, c] = ['a', 'b', 'c'].map((id) => find('#l19-' + id).checked);
       const rule = selection('rule');
       const result = [a && b && c, a || b || c, a && (b || c)][rule];
-      status(`<p><strong>Условие ${result ? 'истинно' : 'ложно'}</strong> · ${result ? 'Включить документ' : 'Исключить документ'}</p><p>Алгоритм выполнил предусмотренное логическим правилом действие.</p>`);
+      status(`<p><strong>Условие ${result ? 'истинно' : 'ложно'}</strong> · ${result ? 'Документ принят' : 'Документ не принят'}</p><p>Алгоритм выполнил предусмотренное логическим правилом действие.</p>`);
       if (rule || !a || !b || c) {
         diagram(0, valuesSvg(['A = ' + Number(a), 'B = ' + Number(b), 'C = ' + Number(c), Number(result)], 'Проверка логического правила', (i) => i === 3 ? '#b9dfc5' : '#d7e5f2'));
       } else if (graphics[0]) {
@@ -204,7 +204,8 @@ function l19Setup(widget) {
   }
 
   if (kind === 'sort') {
-    let values = [6, 3, 8, 1, 7, 2, 5, 4];
+    const initialValues = [8, 3, 6, 1, 7, 2, 5, 4];
+    let values = initialValues;
     let step = 0;
 
     function sortTrace(input) {
@@ -239,7 +240,7 @@ function l19Setup(widget) {
       find('output').value = step;
       find('#l19-sort-step').max = trace.length - 1;
       find('#l19-sort-step').value = step;
-      if (step || graphics[0] || values.join() !== '6,3,8,1,7,2,5,4') {
+      if (step || graphics[0] || values !== initialValues) {
         diagram(0, valuesSvg(state.values, 'Состояние массива при сортировке', (i) => i > state.end ? '#b9dfc5' : state.index >= 0 && (i === state.index || i === state.index + 1) ? '#f9d9a6' : '#d7e5f2'));
       }
       find('[data-action="back"]').disabled = step === 0;

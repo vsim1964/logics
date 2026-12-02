@@ -135,3 +135,15 @@
   outline: 2px solid #285e92;
   outline-offset: 2px;
 }
+
+.lesson19 .l19-question {
+  border: 1px solid #cbdceb;
+  border-radius: 8px;
+  padding: .65rem .85rem;
+  margin-block: .5rem;
+}
+
+.lesson19 .l19-question summary {
+  cursor: pointer;
+  font-weight: 600;
+}
