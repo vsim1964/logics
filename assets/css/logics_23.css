@@ -1,0 +1,36 @@
+.lesson23 section { scroll-margin-top: 20px; }
+.lesson23 section:first-child h2 { margin-top: 0; }
+.lesson23 blockquote { margin: 1em 0; padding: 1px 16px; border-left: 4px solid #5381af; background: #edf4fa; }
+.lesson23 .lab p { margin: .35em 0; }
+.lesson23 .lab hr { margin: 12px 0; }
+.lesson-card { overflow-wrap: anywhere; }
+.lesson-panel, .lesson-padded { padding: 10px 14px; border-radius: 8px; }
+.lesson-panel { border: 1px solid #cbdceb; margin: 6px 0; }
+.lesson-shaded, .lesson-track { background: #eaf1f8; }
+.lesson-caption { font-size: .88em; color: #425d76; }
+.lesson-center { text-align: center; justify-content: center; }
+.lesson-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lesson-between { justify-content: space-between; }
+.lesson-end { justify-content: flex-end; }
+.lesson-spacer { flex: 1; }
+.lesson-no-gap { gap: 0; }
+.lesson-clip { overflow: hidden; }
+.lesson-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lesson-diagram { display: block; max-width: 100%; height: auto; margin: 10px auto; }
+.lesson-symbol { color: #275b90; font-weight: bold; }
+.lesson-value { color: #244d75; font-weight: 700; }
+.lesson-formula { font-family: Georgia, serif; font-style: italic; }
+div.lesson-formula { text-align: center; padding: 2px; }
+.lesson-pre { white-space: pre-wrap; }
+.lesson-emphasis { font-weight: 600; }
+.lesson-choice { display: flex; align-items: baseline; gap: 8px; margin: 4px 0; cursor: pointer; }
+.lesson-choice input { flex: none; accent-color: #315981; }
+.lesson23 button:disabled { opacity: .6; cursor: default; }
+.lesson23 input[type="range"] { display: block; width: 100%; padding: 0; accent-color: #315981; }
+.lesson23 input[type="text"], .lesson23 textarea { display: block; width: 100%; }
+.lesson23 textarea { font: inherit; border: 1px solid #a5b8cd; border-radius: 7px; padding: 7px 10px; }
+.lesson23 select { margin: 6px 0; }
+@media (max-width: 560px) {
+  .lesson23 .lab { padding: 12px; }
+  .lesson-grid { grid-template-columns: 1fr; }
+}
