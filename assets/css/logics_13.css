@@ -1,0 +1,158 @@
+.l13-reading {
+  min-width: 0;
+}
+
+.l13-reading img,
+.l13-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+}
+
+.l13-reading img {
+  background: #fff;
+  border-radius: .6rem;
+}
+
+.l13-card,
+.l13-flow,
+.l13-questions details {
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #f3f7ff;
+  border: 1px solid #cad9ee;
+  border-radius: .75rem;
+}
+
+.l13-card .l13-card {
+  background: #fff;
+}
+
+.l13-center,
+.l13-flow,
+.l13-formula {
+  text-align: center;
+}
+
+.l13-flow p {
+  margin: .25rem 0;
+}
+
+.l13-flow > div + div {
+  margin-top: .35rem;
+}
+
+.l13-caption {
+  display: block;
+  font-size: .95em;
+}
+
+.l13-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.l13-grid > div {
+  min-width: 0;
+}
+
+.l13-table {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.l13-table table {
+  width: 100%;
+}
+
+.l13-table p {
+  margin: 0;
+}
+
+.l13-formula {
+  overflow-x: auto;
+  padding: .6rem;
+  font-size: 1.2rem;
+}
+
+.l13-lab {
+  margin: 1.25rem 0;
+}
+
+.l13-lab fieldset {
+  min-width: 0;
+  margin: 1rem 0;
+  padding: .75rem;
+  border: 1px solid #cad9ee;
+  border-radius: .5rem;
+}
+
+.l13-lab legend {
+  padding-inline: .3rem;
+  font-weight: 600;
+}
+
+.l13-lab textarea,
+.l13-lab input[type="range"],
+.l13-lab meter {
+  display: block;
+  width: 100%;
+}
+
+.l13-lab textarea {
+  margin: .5rem 0;
+  padding: .5rem;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #a4b8d3;
+  border-radius: .35rem;
+}
+
+.l13-check,
+.l13-range {
+  display: block;
+  margin: .5rem 0;
+}
+
+.l13-range output {
+  float: right;
+}
+
+.l13-results {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem 1rem;
+}
+
+.l13-results dd {
+  text-align: right;
+  font-weight: 600;
+  margin: 0;
+}
+
+.l13-feedback {
+  padding: .5rem .75rem;
+  background: #e2efff;
+  border-radius: .4rem;
+}
+
+.l13-lab button {
+  margin: .3rem .35rem .3rem 0;
+}
+
+.l13-lab button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.l13-reading summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.l13-divider {
+  border-top: 1px solid #cad9ee;
+  margin: 1rem 0;
+}
